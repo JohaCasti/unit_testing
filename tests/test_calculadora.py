@@ -1,5 +1,5 @@
 import unittest
-from src.calculadora import suma, resta, multiplicacion
+from src.calculadora import suma, resta, multiplicacion, division
 
 class TestCalculadora(unittest.TestCase):
 
@@ -12,4 +12,7 @@ class TestCalculadora(unittest.TestCase):
     def test_multiplicacion(self):
         assert multiplicacion(2, 3) == 6
         
-    
+    def test_division(self):
+        result = division(10, 2)
+        excepted = 5
+        assert result == excepted
