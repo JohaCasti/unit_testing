@@ -1,4 +1,5 @@
 import unittest
+SERVER='server_a'
 
 class TestCalculadora(unittest.TestCase):
 
@@ -32,3 +33,16 @@ class TestCalculadora(unittest.TestCase):
         self.assertSetEqual(
             {'a', 'b', 'c'}, {'c', 'b', 'a'}, "Los sets deberían ser iguales"
         )
+
+        ###########################
+    @unittest.skip("Trabajo en progreso!!")
+    def test_skip(self):
+        self.assertEqual("hola", "chao")
+
+    @unittest.skipIf(SERVER == "server_b", "Saltado porque no estanos en el servidor")
+    def test_skip_if(self):
+        self.assertEqual(100, 100)
+
+    @unittest.expectedFailure
+    def test_expected_failure(self):
+        self.assertEqual(100, 150)
